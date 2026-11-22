@@ -51,7 +51,7 @@ never deployed. The CSS went unversioned for a while and did exactly that.
 | `corporate.html` | `corporate-ar.html` | Corporate & groups |
 | `about.html` | `about-ar.html` | About |
 | `contact.html` | `contact-ar.html` | Contact & map |
-| `trial.html` | `trial-ar.html` | Free trial booking |
+| `free-trial.html` | `free-trial-ar.html` | Free trial — books into the Gym OS (`/api/trial`); also the Meta ads landing page (`noindex`). Every site trial button links here with `?utm_source=website` |
 | `join.html` | `join-ar.html` | Reserve a plan — reads `?plan=1m\|3m\|6m\|1y\|easy\|plat\|grp` |
 
 Shared: `css/site.css`, `js/site.js`, `assets/`.
@@ -64,6 +64,9 @@ Shared: `css/site.css`, `js/site.js`, `assets/`.
   `/:path*` does not match the bare `/`.
 - `/offers` → `/offers-ar` (**307**) when `Accept-Language` starts with `ar`,
   skipped when a `lang` query is present.
+- `/trial`, `/trial-ar` (and their `.html`) → `/free-trial(-ar)?utm_source=website`
+  (**308**). The WhatsApp-only `trial.html` pages were retired on 22 Nov 2026
+  (session 119).
 
 ### ⚠ Never rename or delete `/offers`
 

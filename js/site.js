@@ -85,7 +85,9 @@
   var PLANS = {
     '1m':   { name: '1 month',           ar: 'شهر واحد',
               price: '38.5',
-              note: 'Rolling membership. Cancel any time.',
+              // ★ 22 Nov 2026 (session 119, review E9): was "Rolling membership. Cancel any
+              // time." — the FAQ, offers and terms all say it does not renew automatically.
+              note: 'One month. Does not renew automatically.',
               arNote: 'اشتراك لمدة شهر واحد، يجدد بناء على طلبك.' },
     '3m':   { name: '3 months',          ar: '3 أشهر',
               price: '99',
@@ -160,32 +162,10 @@
     });
   }
 
-  /* ── Free-trial form ── */
-  var trialForm = document.getElementById('trial-form');
-  if (trialForm) {
-    trialForm.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (AR) {
-        toWhatsApp([
-          'السلام عليكم، أرغب في حجز جلسة تجربة مجانية.',
-          val(trialForm, 'name')  && 'الاسم: '           + val(trialForm, 'name'),
-          val(trialForm, 'phone') && 'رقم الجوال: '      + val(trialForm, 'phone'),
-          val(trialForm, 'day')   && 'اليوم: '           + val(trialForm, 'day'),
-          val(trialForm, 'time')  && 'الوقت التقريبي: '  + val(trialForm, 'time'),
-          val(trialForm, 'notes') && 'ملاحظات إضافية: '  + val(trialForm, 'notes')
-        ]);
-      } else {
-        toWhatsApp([
-          'Hello, I’d like to book a free trial session.',
-          val(trialForm, 'name')  && 'Name: '   + val(trialForm, 'name'),
-          val(trialForm, 'phone') && 'Mobile: ' + val(trialForm, 'phone'),
-          val(trialForm, 'day')   && 'Day: '    + val(trialForm, 'day'),
-          val(trialForm, 'time')  && 'Time: '   + val(trialForm, 'time'),
-          val(trialForm, 'notes') && 'Notes: '  + val(trialForm, 'notes')
-        ]);
-      }
-    });
-  }
+  /* ── Free-trial form ──
+     ★ 22 Nov 2026 (session 119, review E1): trial.html and its WhatsApp-only form
+     are retired. Every trial button goes to free-trial.html, which books into the
+     Gym OS (/api/trial); vercel.json sends /trial and /trial-ar there. */
 
   /* ── Corporate enquiry form ── */
   var corpForm = document.getElementById('corporate-form');

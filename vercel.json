@@ -23,6 +23,26 @@
       "permanent": false
     },
     {
+      "source": "/trial",
+      "destination": "/free-trial?utm_source=website",
+      "permanent": true
+    },
+    {
+      "source": "/trial.html",
+      "destination": "/free-trial?utm_source=website",
+      "permanent": true
+    },
+    {
+      "source": "/trial-ar",
+      "destination": "/free-trial-ar?utm_source=website",
+      "permanent": true
+    },
+    {
+      "source": "/trial-ar.html",
+      "destination": "/free-trial-ar?utm_source=website",
+      "permanent": true
+    },
+    {
       "source": "/book",
       "destination": "/free-trial?utm_source=whatsapp&utm_campaign=A-whatsapp",
       "permanent": false

@@ -11,7 +11,26 @@
      Plans and prices: production Gym OS, active app-sellable plans, 18 Oct 2026.
      Photos: the 14 Oct 2026 shoot (real, no stock, no AI). -->
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="assets/logo/AMG-logo-chrome.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon-180.png">
+<link rel="canonical" href="https://almannaigym.com/free-trial-ar">
+<link rel="alternate" hreflang="en" href="https://almannaigym.com/free-trial">
+<link rel="alternate" hreflang="ar" href="https://almannaigym.com/free-trial-ar">
+<link rel="alternate" hreflang="x-default" href="https://almannaigym.com/free-trial">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="نادي المناعي الرياضي">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:url" content="https://almannaigym.com/free-trial-ar">
+<meta property="og:title" content="تجربة مجانية — نادي المناعي الرياضي">
+<meta property="og:description" content="جرّب نادي المناعي الرياضي مجانًا. نادٍ للرجال في مجمع العلوي بالنويدرات، مفتوح 24/7. صالة تمارين متكاملة ومركز كارديو مستقل، وبعد التمرين ساونا وغرفة بخار وجاكوزي. دون بطاقة دفع أو التزام.">
+<meta property="og:image" content="https://almannaigym.com/assets/og/almannaigym-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تجربة مجانية — نادي المناعي الرياضي">
+<meta name="twitter:description" content="جرّب نادي المناعي الرياضي مجانًا. نادٍ للرجال في مجمع العلوي بالنويدرات، مفتوح 24/7. صالة تمارين متكاملة ومركز كارديو مستقل، وبعد التمرين ساونا وغرفة بخار وجاكوزي. دون بطاقة دفع أو التزام.">
+<meta name="twitter:image" content="https://almannaigym.com/assets/og/almannaigym-og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -32,6 +51,8 @@
   .f-msg { font-size:16px; line-height:1.6; padding:14px 16px; border-radius:4px; border:1px solid #2A2A2B; background:#18181A; color:#F2F2F0; }
   .f-msg[data-kind="error"] { border-color:#E4121B; }
   #lp-form.is-booked button[type=submit] { display:none; }
+  /* Turnstile's box: no height unless it asks him to tick it, so it takes back the form's gap */
+  .f-ts { margin-top:-20px; }
   .lp-pixel { margin:0; padding-bottom:clamp(24px,3vw,36px); font-size:12px; line-height:1.6; color:#5E5E5C; }
   .lp-pixel a { color:#8A8A87; }
   .lp-step { display:flex; gap:16px; }
@@ -148,6 +169,7 @@
     <p id="lp-when" class="f-when" aria-live="polite" hidden></p>
     <label class="f-hp" aria-hidden="true">Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
     <p class="f-notice">نرسل لك على الواتساب تفاصيل حجزك وتذكيرات وعروضًا من وقت لآخر. لإيقافها بأي وقت، أرسل «إيقاف».</p>
+    <div id="lp-ts" class="f-ts"></div>
     <button class="btn btn-red" type="submit" style="font-size:15px; padding:18px; width:100%">احجز تجربتك المجانية</button>
     <div id="lp-msg" class="f-msg" role="status" aria-live="polite" hidden></div>
   </form>
@@ -339,7 +361,10 @@
   var WA = 'https://wa.me/97333335687';
   var loaded = Date.now();
   var q = new URLSearchParams(location.search);
-  var fromAd = !!(q.get('utm_source') || q.get('utm_campaign') || q.get('fbclid'));
+  // ★ 22 Nov 2026 (session 119, review E1): the main site's own trial buttons link here with
+  // utm_source=website. That marks the visit as the website's (/api/trial/visit stores it as its
+  // source, which the campaign report's link counts leave out) and must NOT make him an ad lead.
+  var fromAd = !!((q.get('utm_source') && q.get('utm_source') !== 'website') || q.get('utm_campaign') || q.get('fbclid'));
   var ref = [q.get('utm_campaign'), q.get('utm_content')].filter(Boolean).join('|').slice(0, 120);
   // ★ 3 Nov 2026 (session 115): the WhatsApp buttons open the gym's number (3333 5687), where the sales agent
   // answers. Khalid: no visible "Ref: …" — it looks like a mistake and people delete it. The campaign travels as
@@ -359,6 +384,45 @@
         body: JSON.stringify({ lang: LANG, ref: ref })
       }).catch(function () {});
     } catch (e) {}
+  }
+  // ★ 22 Nov 2026 (session 119, review C7): Cloudflare Turnstile, the bot check the member app
+  // already has (site key from amg-app docs/build-log.md, widget for almannaigym.com, Managed).
+  // Its token goes with the booking as turnstileToken; the Gym OS decides what to do with it.
+  // ⛔ The check never stops the form by itself: if the script does not load, errors or is slow,
+  // the booking is sent without a token, as before. Hand-edited here: build_lp.py does not have it.
+  var TS_KEY = '0x4AAAAAAE9HMP7HMVWrAaxR';
+  var tsToken = '', tsId = null, tsWait = null, tsBroken = false, tsAsking = false;
+  function tsSettle() { if (tsWait) { var f = tsWait; tsWait = null; f(); } }
+  window.amgTurnstile = function () {
+    try {
+      tsId = window.turnstile.render('#lp-ts', {
+        sitekey: TS_KEY, appearance: 'interaction-only', language: LANG,
+        callback: function (t) { tsToken = t || ''; tsBroken = false; tsAsking = false; tsSettle(); },
+        'expired-callback': function () { tsToken = ''; },
+        'error-callback': function () { tsToken = ''; tsBroken = true; tsSettle(); },
+        'before-interactive-callback': function () { tsAsking = true; },
+        'after-interactive-callback': function () { tsAsking = false; }
+      });
+    } catch (e) { tsId = null; }
+  };
+  // Calls go(token) at once when there is a token, no widget or a failed one; otherwise waits for
+  // the widget — ten seconds, or a minute while it is asking him to tick its box — then sends
+  // whatever it has ('' included).
+  function withToken(go) {
+    if (tsToken || tsBroken || tsId === null || !window.turnstile) return go(tsToken);
+    var started = Date.now(), done = false;
+    function finish() { if (!done) { done = true; tsWait = null; go(tsToken); } }
+    tsWait = finish;
+    (function tick() {
+      if (done) return;
+      if (Date.now() - started >= (tsAsking ? 60000 : 10000)) return finish();
+      setTimeout(tick, 500);
+    })();
+  }
+  // A token is good for one check: after each send, ask the widget for a fresh one.
+  function tsSpent() {
+    tsToken = '';
+    try { if (tsId !== null && window.turnstile) window.turnstile.reset(tsId); } catch (e) {}
   }
   var form = document.getElementById('lp-form');
   var daySel = form.elements['day'], hourSel = form.elements['hour'];
@@ -507,16 +571,21 @@
     if (!daySel.value || hourSel.value === '') return say(T.err_time, 'error');
     var label = btn.textContent;
     btn.disabled = true; btn.textContent = T.btn_booking; msg.hidden = true;
+    withToken(function (token) { send(digits, label, token); });
+  });
+
+  function send(digits, label, token) {
     fetch(API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: v('name'), phone: digits, day: daySel.value, hour: +hourSel.value, lang: LANG,
         source: fromAd ? 'ads' : 'website', ref: ref, notice: NOTICE,
-        website: v('website'), t: Date.now() - loaded
+        website: v('website'), t: Date.now() - loaded, turnstileToken: token
       })
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
       .then(function (r) {
+        tsSpent();
         btn.disabled = false; btn.textContent = label;
         if (r.result === 'booked') { say(fill(T.msg_booked, r), 'ok'); form.classList.add('is-booked'); track(); }
         else if (r.result === 'already_booked') say(fill(T.msg_already, r), 'ok');
@@ -527,8 +596,8 @@
         else if (r.result === 'invalid' && r.field === 'time') { fillDays(); say(T.err_time, 'error'); }
         else fallback();
       })
-      .catch(function () { btn.disabled = false; btn.textContent = label; fallback(); });
-  });
+      .catch(function () { tsSpent(); btn.disabled = false; btn.textContent = label; fallback(); });
+  }
 
   document.querySelectorAll('[data-wa]').forEach(function (a) {
     a.href = WA + '?text=' + encodeURIComponent(T.wa_greeting + waMark());
@@ -613,5 +682,6 @@
 })();
 
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&amp;onload=amgTurnstile" async defer></script>
 </body>
 </html>
