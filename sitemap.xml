@@ -168,4 +168,74 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/terms-ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/terms"/>
   </url>
+  <url>
+    <loc>https://almannaigym.com/guides</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/guides"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/guides-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/guides"/>
+  </url>
+  <url>
+    <loc>https://almannaigym.com/guides-ar</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/guides"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/guides-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/guides"/>
+  </url>
+  <url>
+    <loc>https://almannaigym.com/guide-24-7-gym-bahrain</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/guide-24-7-gym-bahrain"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/guide-24-7-gym-bahrain-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/guide-24-7-gym-bahrain"/>
+  </url>
+  <url>
+    <loc>https://almannaigym.com/guide-24-7-gym-bahrain-ar</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/guide-24-7-gym-bahrain"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/guide-24-7-gym-bahrain-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/guide-24-7-gym-bahrain"/>
+  </url>
+  <url>
+    <loc>https://almannaigym.com/guide-gym-membership-prices-bahrain</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/guide-gym-membership-prices-bahrain"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/guide-gym-membership-prices-bahrain-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/guide-gym-membership-prices-bahrain"/>
+  </url>
+  <url>
+    <loc>https://almannaigym.com/guide-gym-membership-prices-bahrain-ar</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/guide-gym-membership-prices-bahrain"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/guide-gym-membership-prices-bahrain-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/guide-gym-membership-prices-bahrain"/>
+  </url>
+  <url>
+    <loc>https://almannaigym.com/guide-gym-jacuzzi-steam-room-bahrain</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/guide-gym-jacuzzi-steam-room-bahrain"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/guide-gym-jacuzzi-steam-room-bahrain-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/guide-gym-jacuzzi-steam-room-bahrain"/>
+  </url>
+  <url>
+    <loc>https://almannaigym.com/guide-gym-jacuzzi-steam-room-bahrain-ar</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/guide-gym-jacuzzi-steam-room-bahrain"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/guide-gym-jacuzzi-steam-room-bahrain-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/guide-gym-jacuzzi-steam-room-bahrain"/>
+  </url>
+  <url>
+    <loc>https://almannaigym.com/gym-near-sitra-sanad</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/gym-near-sitra-sanad"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/gym-near-sitra-sanad-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/gym-near-sitra-sanad"/>
+  </url>
+  <url>
+    <loc>https://almannaigym.com/gym-near-sitra-sanad-ar</loc>
+    <lastmod>2026-11-23</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://almannaigym.com/gym-near-sitra-sanad"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://almannaigym.com/gym-near-sitra-sanad-ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://almannaigym.com/gym-near-sitra-sanad"/>
+  </url>
 </urlset>
