@@ -143,5 +143,5 @@ rate change means editing all four. Current rate card: 38.5 / 99 / 154 / 220 /
 Easy Pay 4×66 (264) / Platinum 330 / Group 176 each — renewal prices 77 / 132 /
 192.5.
 
-The Google rating block says 4.8 · 16 reviews · August 2026 on `index`,
-`index-ar`, `about` and `about-ar`. Volatile — refresh it periodically.
+The Google rating block says 4.4 · 25 reviews · December 2026 (updated 20 Dec 2026; the fifth star is drawn 40% filled) on `index`,
+`index-ar`, `about` and `about-ar`; the free-trial pages say "4.4 on Google". Volatile — refresh it periodically.
